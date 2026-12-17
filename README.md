@@ -8,12 +8,31 @@ Starting class: **Templar**. Region: **global (NA East)**.
 
 ## Plan
 
-1. **Map the data and the math** (in progress): what the official API returns, the damage and
+1. **Map the data and the math** (done): what the official API returns, the damage and
    eHP formulas, and the gaps to fill by testing.
-2. **Calculation engine for Templar**: sum stats from every source, compute DPS and eHP, show
+2. **Calculation engine for Templar** (in progress): sum stats from every source, compute DPS and eHP, show
    the delta for any change.
 3. **Builder web app**: import by name and server, swap gear, titles, stigmas and skill points.
 4. **Optimizer and more classes**: suggest the best choices for DPS or eHP, then add classes.
+
+## Use it
+
+```bash
+npm install
+npm test                                              # 21 tests on a real Templar
+npm run fetch -- ArcasArray Lumiel naw                # save a character to fixtures/
+npx tsx scripts/report.ts fixtures/arcasarray.json    # sheet, DPS, eHP, stat weights
+```
+
+## How the engine works
+
+- `src/api/plaync.ts` fetches a character from the official API.
+- `src/import/fromApi.ts` turns gear, manastones, arcana sets, titles and Daevanion nodes into a flat
+  list of stat modifiers, each tagged with its source. Anything it cannot read goes in `unmodeled`.
+  Base and deity points the sources don't explain become a "base" modifier, so totals match the game.
+- `src/calc/sheet.ts` adds modifiers into the stat sheet. `damage.ts` and `ehp.ts` compute expected
+  PvE damage per hit, a DPS index and effective HP. `compare.ts` gives Path of Building style deltas.
+- `src/calc/assumptions.ts` holds every number the game doesn't publish, with its confidence.
 
 ## Official character API (global)
 

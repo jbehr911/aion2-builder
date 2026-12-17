@@ -1,0 +1,29 @@
+{
+  "name": "aion2-builder",
+  "version": "1.0.0",
+  "description": "A Path of Building style character builder for AION 2 (global). Import a character from the official character lookup, see its full stat sheet, and compare or optimize every power source (gear, manastones, titles, wings, stigmas, skill levels, Daevanion boards) for DPS and eHP.",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "fetch": "tsx scripts/fetch-character.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jbehr911/aion2-builder.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/jbehr911/aion2-builder/issues"
+  },
+  "homepage": "https://github.com/jbehr911/aion2-builder#readme",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "private": true
+}
