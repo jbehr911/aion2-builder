@@ -6,9 +6,18 @@ import { computeSheet } from "../src/calc/sheet.ts";
 import { computeDamage } from "../src/calc/damage.ts";
 import { computeEhp } from "../src/calc/ehp.ts";
 import { statValues } from "../src/calc/values.ts";
+import { withModifiers } from "../src/calc/compare.ts";
+import { fitUnexplained, stripGear } from "../src/calc/calibrate.ts";
+import { existsSync } from "node:fs";
 
 const file = process.argv[2] ?? "fixtures/arcasarray.json";
-const build = buildFromApi(JSON.parse(readFileSync(file, "utf8")));
+let build = buildFromApi(JSON.parse(readFileSync(file, "utf8")));
+// If a no-gear stat window was saved next to the fixture, fit class base and owned effects from it.
+const sheetFile = file.replace(/\.json$/, ".nogear-sheet.json");
+if (existsSync(sheetFile)) {
+  build = withModifiers(build, fitUnexplained(stripGear(build), JSON.parse(readFileSync(sheetFile, "utf8"))));
+  console.log(`Calibrated from ${sheetFile}`);
+}
 const sheet = computeSheet(build);
 const dmg = computeDamage(build);
 const ehp = computeEhp(build);
