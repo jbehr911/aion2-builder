@@ -2,7 +2,7 @@
 // each tagged with where it came from, plus skills and anything we cannot model yet.
 import type { RawCharacter } from "../api/plaync.ts";
 import { BASE_STATS, DEITY_STATS, type StatId } from "../stats/catalog.ts";
-import { apiStat, isRating, parseAmount, parseEffectText } from "../stats/parse.ts";
+import { apiStat, parseAmount, parseEffectText } from "../stats/parse.ts";
 import type { Build, Modifier, SkillState, Source, Unmodeled } from "../model/types.ts";
 
 export function buildFromApi(raw: RawCharacter): Build {
@@ -14,9 +14,8 @@ export function buildFromApi(raw: RawCharacter): Build {
   const addApiStat = (s: { id: string; name: string; value: string; extra?: string }, source: Source): number | undefined => {
     const stat = apiStat(s.id);
     if (!stat) { unmodeled.push({ source, text: `${s.name} ${s.value}`, reason: `unknown stat id ${s.id}` }); return; }
-    if (isRating(s.value, stat)) { unmodeled.push({ source, text: `${s.name} ${s.value}`, reason: "shown as a plain number; conversion to % unknown" }); return; }
     // Assumption to verify against the in-game sheet: total = value + extra (extra = enchant bonus).
-    const extra = s.extra && !isRating(s.extra, stat) ? parseAmount(s.extra, stat) : 0;
+    const extra = s.extra ? parseAmount(s.extra, stat) : 0;
     const total = parseAmount(s.value, stat) + extra;
     modifiers.push({ stat, value: total, source });
     return total;

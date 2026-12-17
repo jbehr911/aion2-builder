@@ -57,7 +57,7 @@ describe("buildFromApi on ArcasArray", () => {
   it("lists what it cannot model instead of guessing", () => {
     const reasons = build.unmodeled.map((u) => u.source.type);
     expect(reasons).toContain("wing");
-    expect(build.unmodeled.some((u) => u.text.startsWith("Damage Boost +100"))).toBe(true);
+    expect(build.unmodeled.some((u) => u.source.type === "pet")).toBe(true);
   });
 
   it("reads the main weapon's Attack range", () => {

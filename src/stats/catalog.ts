@@ -18,7 +18,7 @@ export type StatId =
   // Defense, flat
   | "HP" | "MP" | "Defense" | "DefenseBonus" | "PvEDefense" | "BossDefense" | "FrontDefense"
   | "Evasion" | "EvasionBonus" | "PvEEvasion" | "Block" | "CriticalHitResist"
-  | "HPRegen" | "MPRegen" | "Stamina"
+  | "HPRegen" | "MPRegen" | "Stamina" | "CriticalDamageDefense"
   // Defense, fractions
   | "HPIncrease" | "MPIncrease" | "DefenseIncrease" | "EvasionIncrease" | "BlockIncrease"
   | "CriticalHitResistIncrease" | "DamageTolerance" | "PvEDamageTolerance" | "BossDamageTolerance"
@@ -61,7 +61,7 @@ export const API_STAT_IDS: Record<string, StatId> = {
   HPRegen: "HPRegen",
   MPRegen: "MPRegen",
   FrontAttackDefense: "FrontDefense",
-  CriticalDamageDefense: "CriticalDamageTolerance",
+  CriticalDamageDefense: "CriticalDamageDefense",
   AbnormalResistance: "StatusEffectResist",
   Restoration: "Restoration",
   HpPotionRate: "HPPotionRecovery",

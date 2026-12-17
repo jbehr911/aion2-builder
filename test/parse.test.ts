@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseEffectText, parseAmount, isRating } from "../src/stats/parse.ts";
+import { parseEffectText, parseAmount } from "../src/stats/parse.ts";
 
 describe("parseEffectText", () => {
   it("reads flat bonuses", () => {
@@ -24,9 +24,8 @@ describe("parseEffectText", () => {
 });
 
 describe("parseAmount", () => {
-  it("flags percent stats shown as plain numbers", () => {
-    expect(isRating("+100", "DamageBoost")).toBe(true);
-    expect(isRating("4.6%", "DamageBoost")).toBe(false);
-    expect(() => parseAmount("+100", "DamageBoost")).toThrow();
+  it("reads percent stats shown as plain numbers at 100 = 1%", () => {
+    expect(parseAmount("+100", "DamageBoost")).toBeCloseTo(0.01);
+    expect(parseAmount("4.6%", "DamageBoost")).toBeCloseTo(0.046);
   });
 });

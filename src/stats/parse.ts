@@ -13,24 +13,12 @@ export function parseAmount(raw: string, stat: StatId): number {
   if (!Number.isFinite(n)) return 0;
   const isPercent = text.endsWith("%");
   if (FRACTION_STATS.has(stat)) {
-    // Some items show a percent stat as a plain number ("Damage Boost +100"): a rating whose
-    // conversion to percent is unknown. Callers check isRating() first.
-    if (!isPercent) throw new RatingError(stat, raw);
-    return n / 100;
+    // Some manastones show a percent stat as a plain number: "Damage Boost +100" is +1%.
+    // Confirmed on ArcasArray's stat window (Damage Boost 7.6% + 100 = 8.6%; Back Attack Damage Boost +30 = 0.3%).
+    return isPercent ? n / 100 : n / 10000;
   }
   if (isPercent) throw new Error(`Unexpected % on flat stat ${stat}: ${raw}`);
   return n;
-}
-
-export class RatingError extends Error {
-  constructor(public stat: StatId, public raw: string) {
-    super(`${stat} shown as a plain number (${raw}); its conversion to percent is unknown`);
-  }
-}
-
-/** True when a value for a percent stat is a plain number, which we cannot convert yet. */
-export function isRating(raw: string, stat: StatId): boolean {
-  return FRACTION_STATS.has(stat) && !String(raw).trim().endsWith("%");
 }
 
 export function apiStat(id: string): StatId | undefined {
